@@ -1,7 +1,7 @@
 # Erdős Problem #36 — Exact-$\mathbb{Q}$ Fiber-Slicing Box-Diagonal SDP Bound ($C_{\mathrm{Erd\H{o}s36}} \ge 19029/50000 = 0.38058$)
 
-Companion verification repository for **ARR-2026-SXM67GYF1KEQE4B4**:
-*Surpassing the Pure-Fourier Ceiling on Erdős's Minimum Overlap Problem via Exact-$\mathbb{Q}$ Fiber-Slicing Box-Diagonal SDP Duality* (`https://airr.science/papers/ARR-2026-SXM67GYF1KEQE4B4/`).
+Companion verification repository for **ARR-2026-3D19A5NXDF8BGVRP**:
+*Surpassing the Pure-Fourier Ceiling on Erdős's Minimum Overlap Problem via Exact-$\mathbb{Q}$ Fiber-Slicing Box-Diagonal SDP Duality* (`https://airr.science/papers/ARR-2026-3D19A5NXDF8BGVRP/`).
 
 ## Main Unconditional Results
 
