@@ -1,0 +1,82 @@
+{
+  "MASTER_SHA256": "ee5ba887a9b6394515398c70eafe945261269dbbea09226ccca7106312458035",
+  "suites": {
+    "S1_AST_AUDIT": {
+      "bad_imports": [],
+      "float_calls": [],
+      "float_literals": [],
+      "passed": true
+    },
+    "S2_REGIME0_N640": {
+      "N": 640,
+      "c_dot_decimal": "0.3856534338",
+      "even_check": {
+        "dim": 321,
+        "min_margin_rational": "195919693760671/125000000000000000000000",
+        "strict_diag_dominant": true
+      },
+      "interval": "[0, 1/300]",
+      "kappa_decimal": "0.671859",
+      "lb_at_s0_decimal": "0.3805892155",
+      "lb_at_s0_exact": "116917007003029901/307200000000000000",
+      "lb_at_shi_decimal": "0.3805817504",
+      "lb_at_shi_exact": "8768603529287178319/23040000000000000000",
+      "margin_above_target": "0.0000017504",
+      "odd_check": {
+        "dim": 320,
+        "min_margin_rational": "9994122705427441/2000000000000000000000000",
+        "strict_diag_dominant": true
+      },
+      "passed": true,
+      "saw_pen_decimal": "0.0000005467",
+      "w_box_decimal": "0.0050636715"
+    },
+    "S3_REGIME1_N240": {
+      "C0_decimal": "0.3801098573",
+      "N": 240,
+      "alpha_decimal": "0.15047600",
+      "c_dot_decimal": "0.3856257667",
+      "eta_l1_decimal": "0.281202",
+      "even_check": {
+        "dim": 121,
+        "min_margin_rational": "1111894594750821/500000000000000000000000",
+        "strict_diag_dominant": true
+      },
+      "gamma_decimal": "0.0001729690",
+      "interval": "[1/300, 11/50]",
+      "kappa_decimal": "0.67162636",
+      "lb_at_s_trap_0p0052": "0.3808741717",
+      "lb_at_s_trap_hi_0p215": "0.3814162698",
+      "lb_at_shi_decimal": "0.3807078625",
+      "lb_at_slo_decimal": "0.3806039815",
+      "lin_pen_decimal": "0.0001952798",
+      "min_lb_decimal": "0.3806039815",
+      "moser_trap_sq_at_0p215": "5000/34453",
+      "passed": true,
+      "saw_pen_decimal": "0.0000038867",
+      "schur_check": {
+        "dim": 121,
+        "min_margin_rational": "312440677309479/125000000000000000000000",
+        "strict_diag_dominant": true
+      },
+      "w_box_decimal": "0.0051437738"
+    },
+    "S4_REGIME2_MOSER": {
+      "exceeds_0p3824": true,
+      "interval": "[11/50, 1/2]",
+      "moser_sq_exact": "625/4274",
+      "passed": true,
+      "target_sq_exact": "362102841/2500000000"
+    },
+    "S5_STRUCTURAL_IDENTITIES": {
+      "endpoint_box_avg": "1/12",
+      "linear_fiber_lipschitz_coeff": "1/12",
+      "passed": true,
+      "regime_partition_complete": "0 <= 1/300 <= 11/50 <= 1/2",
+      "sawtooth_var_coeff": "1/12"
+    }
+  },
+  "symmetric_bound_exact": "95147/250000",
+  "target_bound_decimal": "0.380580",
+  "target_bound_exact": "19029/50000"
+}

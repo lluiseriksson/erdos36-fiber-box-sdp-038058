@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\CErdos}{C_{\text{Erd\H{o}s36}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+
+\title{\textbf{Surpassing the Pure-Fourier Ceiling on Erd\H{o}s's Minimum Overlap Problem via Exact-\texorpdfstring{$\Q$}{Q} Fiber-Slicing Box-Diagonal SDP Duality}}
+
+\author{Llu\'{i}s Eriksson\thanks{Independent Researcher, \"{O}stersund, Sweden. Sovereign AIRR record \texttt{ARR-2026-SXM67GYF1KEQE4B4}; companion verification repository \url{https://github.com/lluiseriksson/erdos36-fiber-box-sdp-038058}.}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M(n)$ denote the minimum over all equal partitions $A \sqcup B = \{1, \dots, 2n\}$ ($|A| = |B| = n$) of $\max_{k \in \Z} |A \cap (B + k)|$, and let $\CErdos := \lim_{n \to \infty} M(n)/n$ be the Erd\H{o}s minimum overlap constant (Erd\H{o}s Problem~\#36, 1955). Prior Fourier-analytic lower bounds---including $0.379005$ (White, 2022), $0.379120$ (Kim--Pilanci, 2026), and the unrefereed preprint bound $9513/25000 = 0.38052$ (\code{ARR-2026-4NZ1ACQ0YH8J1AN1}, 2026)---enforce the pointwise box constraint $0 \le f(x) \le 1$ only through the spatially uniform $L^2$ inequality $\int_{-1}^1 (f(x)-\tfrac{1}{2})^2\,dx \le \tfrac{1}{2}$ (plus variance control), empirically saturating near $0.38054$ below the standing upper bound $0.380856$.
+
+We surpass this spatially uniform $L^2$ barrier by introducing \emph{zero-discretization-error fiber-slicing box-diagonal semidefinite duality}. Writing $f = \tfrac{1}{2} + h$ with $h \in [-\tfrac{1}{2}, \tfrac{1}{2}]$ and $\int_{-1}^{1} h = 0$, we introduce a \emph{spatially varying} nonnegative box multiplier $w(x)(\tfrac{1}{4} - h(x)^2) \ge 0$ and convolve discrete shift measures with the triangular hat $\varphi_\Delta = b_\Delta * b_\Delta$ ($\Delta = 2/N$). Slicing $[-1-\Delta/2, 1+\Delta/2]$ into $\Delta$-periodic fibers $u \in [0,\Delta)$ yields exact zero-mean fiber tiling, exact $3\times$ endpoint variance sharpening ($\tfrac{1}{12}$ vs.\ $\tfrac{1}{4}$), exact sawtooth first-moment variance control ($\tfrac{\Delta^2}{12}$), and an exact $\tfrac{\Delta}{12}\|\eta\|_1$ Lipschitz linear-fiber bound---all governed by the universal constant $\tfrac{1}{12}$ and requiring zero trigonometry, zero $\pi$, and zero discretization error.
+
+Using two interior-feasible exact-integer Cholesky--Gershgorin certificates ($N=640$ on $s \in [0, 1/300]$ and a Schur-complement V-cusp at $N=240$ on $s \in [1/300, 11/50]$ with slope $\alpha = 0.150476 > 3/20$) paired with Moser's variance inequality on $[11/50, 1/2]$, we prove unconditionally that
+\[
+\frac{M(n)}{n} \;\ge\; \CErdos \;\ge\; \frac{19029}{50000} \;=\; 0.38058 \qquad \forall n \ge 1,
+\]
+and $\sup_{t \in \R} O_f(t) \ge 95147/250000 = 0.380588$ (certified at $0.3805892155$) for all densities with zero first moment $s(f) = 0$. Switching to Moser's inequality at $s = 43/200 = 0.215$ also establishes an airtight independent extremizer trap $|s(f)| < 13/2500 = 0.0052$ whenever $M(f) \le 0.38086$. Numerically, we find that the continuous Box-Diagonal SDP relaxation converges toward $0.38062914\dots$ with a free-boundary transition in $w^*(x)$ near $|x| \approx 0.75$, while Boolean-Quadric triangle cuts add only $\approx 1.1 \times 10^{-6}$ at $N=40$. Every certificate matrix and rational inequality is checked by an AST-audited zero-float pure-stdlib Python verifier (\code{MASTER_SHA256 = ee5ba887...8035}, 5/5 suites, 4/4 \code{pytest}), with post-quantization rational budgets and SHA-256 digests archived in Appendix~\ref{app:certs}; all finite-dimensional algebraic, PSD, Schur, concavity, and rational-comparison reductions are formalized in standalone \code{Init}-only Lean~4.36.0 (36 theorems, \code{-DwarningAsError=true}, zero \code{sorryAx}, zero \code{Classical.choice}), while the continuous Fubini and fiber-averaging steps are proved analytically in Sections~2--4.
+\end{abstract}
+
+\section{Introduction}
+
+In 1955, Erd\H{o}s~\cite{Erdos1955} posed the \emph{minimum overlap problem} (Erd\H{o}s Problem~\#36): for an integer $n \ge 1$ and a partition $A \sqcup B = \{1, 2, \dots, 2n\}$ with $|A| = |B| = n$, define the maximum overlap
+\[
+M(A, B) \;:=\; \max_{k \in \Z} \big|\{(a, b) \in A \times B : a - b = k\}\big| \;=\; \max_{k \in \Z} |A \cap (B + k)|,
+\]
+and set $M(n) := \min_{|A|=|B|=n} M(A, B)$. By a subadditivity argument of Erd\H{o}s~\cite{Erdos1955}, the limit $\CErdos := \lim_{n \to \infty} M(n)/n$ exists and satisfies $M(n)/n \ge \CErdos$ for every $n \ge 1$ (see also Lemma~\ref{lem:discrete-to-continuous}). Over the past seven decades, upper bounds on $\CErdos$ were improved through explicit step-function constructions by Erd\H{o}s ($0.5$), Motzkin--Ralston--Selfridge ($0.4$), Haugland~\cite{Haugland1996,Haugland2016} ($0.380927$, proving existence of an extremizer in the continuous relaxation), and most recently by automated search in AlphaEvolve~\cite{Georgiev2025AlphaEvolve} to $0.380856$.
+
+Lower bounds have proved substantially harder. Early analytic arguments by Erd\H{o}s~\cite{Erdos1955} ($0.25$), \'Swierczkowski~\cite{Swierczkowski1958} ($\sqrt{4-\sqrt{15}} \approx 0.3568$), and Moser~\cite{Moser1959} ($\sqrt{2}/4 \approx 0.3536$, improved via Fourier analysis to $0.3569$) were followed much later by White's quadratic linear-programming bound $0.379005$~\cite{White2022}, Kim--Pilanci's Fourier semidefinite relaxation $0.379120$~\cite{KimPilanci2026}, and the unrefereed exact-rational continuous Fourier--Variance SOCP bound $9513/25000 = 0.38052$ of~\cite{Eriksson2026Fourier}. By a \emph{spatially uniform $L^2$ (pure-Fourier) relaxation}, we mean any dual formulation of~\eqref{eq:cont-box-sdp} restricted to a constant multiplier $w(x) \equiv w_0 \ge 0$ (enforcing only $\int_{-1}^1 h(x)^2\,dx \le \tfrac{1}{2}$, possibly combined with a first-moment penalty). Empirical convergence in~\cite{Eriksson2026Fourier} indicates that this spatially uniform $L^2$ class saturates near a ceiling of $\approx 0.38054$.
+
+\subsection{Why pure Fourier stalls---and how spatially varying box duality breaks through}
+
+Let $\mathcal{F}$ denote the set of measurable functions $f : [-1, 1] \to [0, 1]$ with $\int_{-1}^{1} f(x)\,dx = 1$, extended by $0$ outside $[-1, 1]$. For $f \in \mathcal{F}$, the continuous overlap function is
+\begin{equation}\label{eq:overlap-def}
+O_f(t) \;:=\; \int_{\R} f(x)\,\big(\1_{[-1,1]}(x+t) - f(x+t)\big)\,dx, \qquad M(f) \;:=\; \sup_{t \in \R} O_f(t),
+\end{equation}
+and the continuous minimum overlap constant is $\CErdos = \inf_{f \in \mathcal{F}} M(f)$~\cite{Haugland1996}. Writing $f(x) = \tfrac{1}{2} + h(x)$ on $[-1, 1]$ gives the centered class
+\begin{equation}\label{eq:centered-class}
+\mathcal{H} \;:=\; \left\{ h \in L^\infty([-1,1]) \;:\; |h(x)| \le \tfrac{1}{2} \text{ a.e.},\; \int_{-1}^{1} h(x)\,dx = 0 \right\},
+\end{equation}
+with first-moment asymmetry $s(f) := \int_{-1}^{1} x\,h(x)\,dx \in [-\tfrac{1}{2}, \tfrac{1}{2}]$. Since replacing $f(x)$ by $f(-x)$ preserves $M(f)$ and negates $s(f)$, we assume without loss of generality that $s(f) \ge 0$.
+
+Numerical constructions of near-optimal densities~\cite{Haugland2016,Georgiev2025AlphaEvolve} are \emph{saturated} ($f^*(x) \in \{0, 1\}$, i.e., $h^*(x)^2 = \tfrac{1}{4}$) on the outer wings $|x| \in [x_0, 1]$ ($x_0 \approx 0.75$), while taking \emph{strictly interior} values $f^*(x) \in (0, 1)$ ($h^*(x)^2 < \tfrac{1}{4}$) on the central region $|x| < x_0$. Any relaxation that imposes only the spatially uniform constraint $\int_{-1}^1 h(x)^2\,dx \le \tfrac{1}{2}$ treats the interior and outer wings identically, allowing unphysical dual slack on $|x| < x_0$ and capping the bound near $0.38054$.
+
+Introducing a \emph{spatially varying} nonnegative box multiplier $w : [-1, 1] \to [0, \infty)$ directly enforces the pointwise inequality $w(x)\big(\tfrac{1}{4} - h(x)^2\big) \ge 0$. In the continuous idealization, if a nonnegative symmetric shift measure $\nu$ ($\int d\nu = 1$) and $w \ge 0$ satisfy the operator inequality
+\begin{equation}\label{eq:cont-box-sdp}
+\diag(w) - K_\nu \;\succeq\; 0 \quad \text{on } \1^\perp \subset L^2([-1,1]),
+\end{equation}
+where $(K_\nu h)(x) = \int_{-1}^{1} h(y)\,d\nu(x-y)$, then for every symmetric $h \in \mathcal{H}$,
+\[
+M(f) \;\ge\; \int_{-2}^{2} \frac{2-|t|}{4}\,d\nu(t) - \frac{1}{4}\int_{-1}^{1} w(x)\,dx.
+\]
+Discretizing~\eqref{eq:cont-box-sdp} at $N = 40, 80, 120$ and solving to $10^{-13}$ precision with Clarabel~\cite{Goulart2024Clarabel} reveals an $O(1/N^2)$ convergence to the continuous Box-Diagonal SDP limit $0.38062914\dots$---strictly surpassing the $0.38054$ pure-Fourier ceiling by nearly $+0.00009$ and exhibiting a sharp free-boundary phase transition where $w^*(x) \equiv 0$ on $|x| \lesssim 0.75$ and $w^*(x) > 0$ on $|x| \in [0.75, 1]$ (Figure~\ref{fig:free-boundary}).
+
+\subsection{Overcoming the continuum discretization barrier: exact fiber slicing}
+
+The principal obstacle to turning~\eqref{eq:cont-box-sdp} into a \emph{rigorous proof for all measurable $f \in \mathcal{F}$} is passing from a finite $N \times N$ matrix inequality to the infinite-dimensional space $L^2([-1,1])$ without losing positivity or introducing floating-point/quadrature error. Truncating to a finite trigonometric basis $\{\cos(m\pi x/2)\}$ fails catastrophically: the Gram matrix of $\diag(w)$ in a global cosine basis has condition number exceeding $10^{18}$ whenever $w$ vanishes on $[-0.75, 0.75]$.
+
+Our main methodological innovation solves this cleanly in four elementary lines with \emph{zero $\pi$, zero trigonometry, and zero discretization error}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Convolve a discrete shift measure $\nu_{\mathrm{disc}}$ supported on $\Delta \Z$ ($\Delta = 2/N$) with the triangular hat $\varphi_\Delta = b_\Delta * b_\Delta$, where $b_\Delta = \frac{1}{\Delta}\1_{[-\Delta/2, \Delta/2]}$. By Fubini's theorem, every bilinear overlap integral against $\nu = \nu_{\mathrm{disc}} * \varphi_\Delta$ equals the exact discrete-shift integral of the box-averaged function $\tilde{h} = h * b_\Delta$ supported on $[-1-\Delta/2, 1+\Delta/2]$.
+\item Slice $[-1-\Delta/2, 1+\Delta/2]$ into $\Delta$-periodic fibers $x_p(u) = -1 - \tfrac{\Delta}{2} + u + p\Delta$ ($u \in [0, \Delta)$, $p = 0, \dots, N$), forming the $(N+1)$-vector $v^{(u)}_p := \tilde{h}(x_p(u))$. Remarkably, for \emph{every} fiber $u \in [0,\Delta)$, the discrete fiber sum satisfies $\sum_{p=0}^{N} v^{(u)}_p = \tfrac{1}{\Delta}\int_{-1}^{1} h(x)\,dx = 0$ \emph{identically}, while the two overhanging boundary coordinates satisfy $|v^{(u)}_0| \le \frac{u}{2\Delta}$ and $|v^{(u)}_N| \le \frac{\Delta-u}{2\Delta}$, sharpening their average squared box budget by an exact factor of $3$ (from $\tfrac{1}{4}$ to $\tfrac{1}{12}$).
+\item Decouple the $(N+1)$-dimensional fiber space into its exact reflection-even ($\dim = N/2+1$) and reflection-odd ($\dim = N/2$) subspaces. Adding a single rank-$1$ first-moment penalty $+\kappa (\Delta \mathbf{x})(\Delta \mathbf{x})^\top$ on the odd block controls the entire infinite-dimensional odd subspace through the exact zero-mean shift-invariance and sawtooth variance inequality $\frac{1}{\Delta}\int_0^\Delta (\Delta \mathbf{x}^\top v^{(u)})^2\,du \le s(f)^2 + \frac{\Delta^2}{12}$.
+\item For asymmetric densities ($s \in [1/300, 11/50]$), include an odd shift perturbation $\eta_k \in [-\nu_k, \nu_k]$ and certify the resulting affine-plus-quadratic odd lower bound via a single $(N/2+1)\times(N/2+1)$ Schur-complement matrix, where replacing the two boundary ramps of $\widetilde{\mathbf{1}} = \1_{[-1,1]} * b_\Delta$ by $\tfrac{1}{2}$ incurs an exact integration-by-parts error of at most $\tfrac{\Delta}{12}\sum_{k=1}^{N} |\eta_k|$.
+\end{enumerate}
+
+\subsection{Main results}
+
+\begin{theorem}[Unconditional Rational Lower Bound on Erd\H{o}s Problem~\#36]\label{thm:main}
+For every integer $n \ge 1$ and every measurable density $f \in \mathcal{F}$,
+\begin{equation}\label{eq:main-bound}
+\frac{M(n)}{n} \;\ge\; \CErdos \;=\; \inf_{f \in \mathcal{F}} M(f) \;\ge\; \frac{19029}{50000} \;=\; 0.38058.
+\end{equation}
+Moreover, for every symmetric density $f \in \mathcal{F}$ with $s(f) = 0$ (in particular, every even density $f(x) = f(-x)$),
+\begin{equation}\label{eq:sym-bound}
+M(f) \;\ge\; \frac{116917007003029901}{307200000000000000} \;=\; 0.3805892155\dots \;>\; \frac{95147}{250000} \;=\; 0.380588.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Steep Asymmetric V-Cusp and Independent Extremizer Trap]\label{thm:structural}
+For every $f \in \mathcal{F}$ with $s = |s(f)| \in [\tfrac{1}{300}, \tfrac{11}{50}]$, the $N=240$ Schur-complement box-fiber certificate yields the strictly concave lower bound
+\begin{equation}\label{eq:vcusp}
+M(f) \;\ge\; q_1(s) \;:=\; C_0 + \alpha s - \kappa s^2,
+\end{equation}
+with exact post-quantization rational coefficients $C_0 = 0.3801098573\dots$, $\alpha = 0.15047600\dots > \tfrac{3}{20}$, and $\kappa = 0.67162636\dots$. In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $q_1(\tfrac{1}{300}) = 0.3806039815\dots$ and $q_1(\tfrac{11}{50}) = 0.3807078625\dots$, both strictly exceeding $19029/50000 = 0.38058$;
+\item on $[\tfrac{13}{2500}, \tfrac{43}{200}] = [0.0052, 0.215]$, both endpoints satisfy $q_1(\tfrac{13}{2500}) = 0.3808741717\dots > 0.38086$ and $q_1(\tfrac{43}{200}) = 0.3814162698\dots > 0.38086$, while Moser's variance bound (Lemma~\ref{lem:moser}) gives $M(f)^2 \ge 5000/34453 > (0.38095)^2 > (0.38086)^2$ on $[\tfrac{43}{200}, \tfrac{1}{2}]$. Consequently, every $f \in \mathcal{F}$ with $M(f) \le 0.38086$ satisfies $|s(f)| < \tfrac{13}{2500} = 0.0052$ (independently complementing the $|s(f)| < 0.0045$ trap of~\cite{Eriksson2026Fourier}, with more than twice its V-cusp slope $\approx 0.075$).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_record_and_convergence.pdf}
+\caption{(a) Historical progression of lower bounds on Erd\H{o}s's minimum overlap constant $\CErdos$, showing the pure-Fourier ceiling near $0.38054$, our exact-$\Q$ all-$f$ certificate ($19029/50000 = 0.38058$), our symmetric certificate ($0.3805892$), and the continuous Box-Diagonal SDP limit ($0.3806291$) relative to the standing upper bound $0.380856$~\cite{Georgiev2025AlphaEvolve}. (b) Two-sided convergence versus $1/N$: Clarabel discrete Box-SDP bounds ($N=40,80,120$) descend as $O(1/N^2)$ to $0.38062914$, while zero-discretization-error fiber-slicing bounds at $s=0$ ($N=80,160,320,640$) ascend as $O(1/N)$ to the same limit.}
+\label{fig:record-convergence}
+\end{figure}
+
+Table~\ref{tab:comparison} places Theorem~\ref{thm:main} alongside previous milestones. Notice that $19029/50000 = 0.38058$ improves upon the peer-reviewed lower bounds of White ($0.379005$) and Kim--Pilanci ($0.379120$, ICML 2026) by $+0.00146$, improves upon the unrefereed Fourier--Variance preprint bound $0.38052$~\cite{Eriksson2026Fourier} by $+0.00006$ (closing $17.9\%$ of the remaining gap to $0.380856$), and exceeds the empirical pure-Fourier ceiling near $0.38054$ by $+0.00004$.
+
+\begin{table}[t]
+\centering
+\caption{Progression of lower bounds on $\CErdos$ and comparison of relaxation families.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Reference & Method & Certified Bound & Gap to $0.380856$ \\
+\midrule
+Moser (1959)~\cite{Moser1959} & Variance + Fourier & $0.3569$ & $0.02396$ \\
+White (2022)~\cite{White2022} & Quadratic LP & $0.379005$ & $0.001851$ \\
+Kim--Pilanci (2026)~\cite{KimPilanci2026} & Fourier SDP & $0.379120$ & $0.001736$ \\
+\texttt{ARR-2026-4NZ1}~\cite{Eriksson2026Fourier} & Exact-$\Q$ Fourier--Variance & $9513/25000 = 0.380520$ & $0.000336$ \\
+\textit{Pure-Fourier limit} & \textit{Uniform $L^2$ Fourier ceiling} & $\approx 0.380540$ & $\approx 0.000316$ \\
+\midrule
+\textbf{This work (all $f \in \mathcal{F}$)} & \textbf{Exact-$\Q$ Fiber Box-SDP} & $\mathbf{19029/50000 = 0.380580}$ & $\mathbf{0.000276}$ \\
+\textbf{This work ($s(f) = 0$)} & \textbf{Exact-$\Q$ Fiber ($N=640$)} & $\mathbf{0.3805892}$ & $\mathbf{0.000267}$ \\
+\textit{This work (cont.\ limit)} & \textit{Box-Diagonal SDP ($N \to \infty$)} & $\approx 0.3806291$ & $\approx 0.000227$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discrete-to-Continuous Embedding and Decomposition}
+
+For completeness, we recall the exact step-function embedding from discrete partitions to $\mathcal{F}$ and the quadratic--linear expansion of $O_f(t)$.
+
+\begin{lemma}[Exact Step-Function Embedding]\label{lem:discrete-to-continuous}
+For every integer $n \ge 1$, $M(n)/n \ge \inf_{f \in \mathcal{F}} M(f) = \CErdos$.
+\end{lemma}
+
+\begin{proof}
+Given any partition $A \sqcup B = \{1, \dots, 2n\}$ with $|A| = |B| = n$, partition $[-1, 1]$ into $2n$ equal intervals $I_r := [-1 + \frac{r-1}{n}, -1 + \frac{r}{n})$ ($r = 1, \dots, 2n$) and set $f_A(x) := \1_A(r)$ for $x \in I_r$ (and $0$ outside $[-1,1]$). Clearly $f_A \in \mathcal{F}$ since $\int_{-1}^{1} f_A = |A|/n = 1$. For any $k \in \Z$,
+\[
+O_{f_A}\!\left(\frac{k}{n}\right) = \sum_{r=1}^{2n} \frac{1}{n}\,\1_A(r)\,\1_B(r+k) = \frac{1}{n}\,|A \cap (B - k)|,
+\]
+where $\1_B(m) = 0$ for $m \notin \{1, \dots, 2n\}$. For $t = (k + \theta)/n$ with $k \in \Z$ and $\theta \in [0, 1]$, the overlap of $I_r$ with $I_{r+k} - t$ has length $(1-\theta)/n$ and with $I_{r+k+1} - t$ has length $\theta/n$, so $O_{f_A}(t) = (1-\theta) O_{f_A}(k/n) + \theta O_{f_A}((k+1)/n)$. Consequently,
+\[
+\frac{M(A, B)}{n} = \max_{k \in \Z} O_{f_A}\!\left(\frac{k}{n}\right) = \sup_{t \in \R} O_{f_A}(t) = M(f_A) \ge \inf_{f \in \mathcal{F}} M(f).
+\]
+Taking the minimum over all partitions $(A, B)$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Centered Decomposition and Parity Separation]\label{lem:parity-decomp}
+Let $f = \tfrac{1}{2} + h \in \mathcal{F}$ ($h \in \mathcal{H}$, extended by $0$ outside $[-1,1]$), and let $\nu = \nu_e + \nu_o$ be a Borel probability measure on $\R$ decomposed into its even part $\nu_e(E) := \tfrac{1}{2}(\nu(E) + \nu(-E))$ and odd signed part $\nu_o(E) := \tfrac{1}{2}(\nu(E) - \nu(-E))$. Then
+\begin{equation}\label{eq:three-terms}
+M(f) \;\ge\; \int_{\R} O_f(t)\,d\nu(t) \;=\; \int_{\R} \frac{\max(0, 2-|t|)}{4}\,d\nu_e(t) \;+\; \mathcal{L}_{\nu_o}(h) \;-\; \mathcal{Q}_{\nu_e}(h),
+\end{equation}
+where
+\begin{align}
+\mathcal{L}_{\nu_o}(h) &\;:=\; \frac{1}{2}\int_{\R}\int_{\R} h(x)\big(\1_{[-1,1]}(x+t) - \1_{[-1,1]}(x-t)\big)\,dx\,d\nu_o(t), \label{eq:L-def}\\
+\mathcal{Q}_{\nu_e}(h) &\;:=\; \int_{\R}\int_{\R} h(x)\,h(x+t)\,dx\,d\nu_e(t). \label{eq:Q-def}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Because $\nu$ is a probability measure, $M(f) = \sup_{t \in \R} O_f(t) \ge \int_{\R} O_f(t)\,d\nu(t)$. On $x \in [-1,1] \cap ([-1,1]-t)$, expanding $(\tfrac{1}{2}+h(x))(\tfrac{1}{2}-h(x+t)) = \tfrac{1}{4} + \tfrac{1}{2}(h(x) - h(x+t)) - h(x)h(x+t)$ and integrating in $x$ gives
+\[
+O_f(t) = \frac{\max(0, 2-|t|)}{4} + \frac{1}{2}\int_{\R} h(x)\big(\1_{[-1,1]}(x+t) - \1_{[-1,1]}(x-t)\big)\,dx - \int_{\R} h(x)h(x+t)\,dx,
+\]
+where we changed variables $y = x+t$ in $\int \1_{[-1,1]}(x) h(x+t)\,dx = \int h(y) \1_{[-1,1]}(y-t)\,dy$. As functions of $t$, $\frac{1}{4}\max(0,2-|t|)$ and $\int h(x)h(x+t)\,dx$ are \emph{even} (the latter by $y = x+t$), whereas $\int h(x)(\1_{[-1,1]}(x+t) - \1_{[-1,1]}(x-t))\,dx$ is \emph{odd}. Integrating against $\nu = \nu_e + \nu_o$ annihilates the odd-against-even and even-against-odd pairings, yielding~\eqref{eq:three-terms}.
+\end{proof}
+
+\section{Exact Fiber-Slicing Box-Diagonal Duality}
+
+Fix an even positive integer $N = 2 d_o$ ($d_o \in \N$) and grid spacing $\Delta := 2/N = 1/d_o$. Let $b_\Delta(x) := \frac{1}{\Delta}\1_{[-\Delta/2, \Delta/2]}(x)$ be the symmetric box kernel and $\varphi_\Delta := b_\Delta * b_\Delta$ be the triangular hat density $\varphi_\Delta(t) = \frac{1}{\Delta}\max(0, 1 - |t|/\Delta)$, which is even, nonnegative, supported on $[-\Delta, \Delta]$, and integrates to $1$.
+
+\subsection{Measure construction and smoothed convolution identities}
+
+Given nonnegative weights $\nu_0, \nu_1, \dots, \nu_N \ge 0$ with $\sum_{k=0}^{N} \nu_k = 1$ and odd tilt parameters $\eta_0 = 0$, $\eta_1, \dots, \eta_N \in \R$ satisfying $|\eta_k| \le \nu_k$ for all $1 \le k \le N$, define the discrete probability measure
+\begin{equation}\label{eq:nu-disc}
+\nu_{\mathrm{disc}} \;:=\; \nu_0 \delta_0 \;+\; \sum_{k=1}^{N} \left(\frac{\nu_k - \eta_k}{2}\,\delta_{k\Delta} + \frac{\nu_k + \eta_k}{2}\,\delta_{-k\Delta}\right),
+\end{equation}
+and its smoothed probability measure $\nu := \nu_{\mathrm{disc}} * \varphi_\Delta$. Notice that $\nu$ puts additional mass $\frac{+\eta_k}{2}$ on negative shifts $-k\Delta$ so that positive $s(f) = \int_{-1}^1 x h(x)\,dx > 0$ yields a positive linear term $\mathcal{L}_{\nu_o}(h) > 0$. Specifically, $\nu_e = \big(\nu_0 \delta_0 + \sum_{k=1}^{N} \frac{\nu_k}{2}(\delta_{k\Delta}+\delta_{-k\Delta})\big) * \varphi_\Delta$ and $\nu_o = \big(\sum_{k=1}^{N} \frac{\eta_k}{2}(\delta_{-k\Delta}-\delta_{k\Delta})\big) * \varphi_\Delta$.
+
+For any $h \in \mathcal{H}$ (extended by $0$ outside $[-1,1]$), define the box-averaged functions
+\[
+\tilde{h}(x) \;:=\; (h * b_\Delta)(x) \;=\; \frac{1}{\Delta}\int_{x-\Delta/2}^{x+\Delta/2} h(y)\,dy, \qquad \widetilde{\1}(x) \;:=\; (\1_{[-1,1]} * b_\Delta)(x).
+\]
+Both $\tilde{h}$ and $\widetilde{\1}$ are supported on $[-1 - \tfrac{\Delta}{2}, 1 + \tfrac{\Delta}{2}]$. Because $b_\Delta$ is even, for any $g_1, g_2 \in L^2(\R)$ and any shift $\tau \in \R$, Fubini's theorem gives the exact identity
+\begin{equation}\label{eq:hat-fubini}
+\int_{\R}\int_{\R} g_1(x)\,g_2(x+t)\,\varphi_\Delta(t - \tau)\,dx\,dt \;=\; \int_{\R} (g_1 * b_\Delta)(x)\,(g_2 * b_\Delta)(x+\tau)\,dx.
+\end{equation}
+
+\begin{lemma}[Exact Constant Term $\tilde{c}_k$]\label{lem:c-tilde}
+Let $\tilde{c}_k := \int_{\R} \frac{\max(0, 2-|t|)}{4}\,\varphi_\Delta(t - k\Delta)\,dt$ for $k = 0, 1, \dots, N$. Then
+\begin{equation}\label{eq:c-tilde}
+\tilde{c}_0 \;=\; \frac{1}{2} - \frac{\Delta}{12}, \qquad \tilde{c}_k \;=\; \frac{2 - k\Delta}{4} \;=\; \frac{N - k}{2N} \;\; (1 \le k \le N-1), \qquad \tilde{c}_N \;=\; \frac{\Delta}{24}.
+\end{equation}
+Consequently, $\int_{\R} \frac{\max(0, 2-|t|)}{4}\,d\nu_e(t) = \sum_{k=0}^{N} \nu_k \tilde{c}_k$.
+\end{lemma}
+
+\begin{proof}
+For $1 \le k \le N-1$, $\supp(\varphi_\Delta(\cdot - k\Delta)) = [(k-1)\Delta, (k+1)\Delta] \subset [0, 2]$, where $t \mapsto (2-t)/4$ is affine; since $\varphi_\Delta$ is even with unit mass, $\tilde{c}_k = (2 - k\Delta)/4$. For $k = 0$,
+\[
+\tilde{c}_0 = 2 \int_0^\Delta \frac{2 - t}{4}\,\frac{\Delta - t}{\Delta^2}\,dt = \frac{1}{2} - \frac{1}{2\Delta^2}\int_0^\Delta t(\Delta - t)\,dt = \frac{1}{2} - \frac{\Delta}{12}.
+\]
+For $k = N$ ($N\Delta = 2$), substituting $u = 2 - t \in [0, \Delta]$ gives
+\[
+\tilde{c}_N = \int_{2-\Delta}^{2} \frac{2-t}{4}\,\frac{\Delta - (2-t)}{\Delta^2}\,dt = \frac{1}{4\Delta^2}\int_0^\Delta u(\Delta - u)\,du = \frac{\Delta}{24}. \qedhere
+\]
+\end{proof}
+
+\subsection{Fiber slicing and the three universal \texorpdfstring{$\frac{1}{12}$}{1/12} laws}
+
+For each fiber parameter $u \in [0, \Delta)$, define the $(N+1)$ grid coordinates and fiber vector
+\begin{equation}\label{eq:fiber-def}
+x_p(u) \;:=\; -1 - \frac{\Delta}{2} + u + p\Delta, \qquad v^{(u)}_p \;:=\; \tilde{h}\big(x_p(u)\big) \qquad (p = 0, 1, \dots, N),
+\end{equation}
+together with the centered midpoint grid $x_p := x_p(\tfrac{\Delta}{2}) = -1 + p\Delta = \Delta(p - d_o)$.
+
+\begin{lemma}[Three Exact $\frac{1}{12}$ Fiber Laws]\label{lem:three-twelfths}
+For every $h \in \mathcal{H}$ with first moment $s = \int_{-1}^{1} x h(x)\,dx$, the fiber family $\{v^{(u)}\}_{u \in [0,\Delta)}$ satisfies:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Exact zero-mean fiber tiling.)} For every $u \in [0, \Delta)$,
+\begin{equation}\label{eq:fiber-zero-mean}
+\sum_{p=0}^{N} v^{(u)}_p \;=\; 0.
+\end{equation}
+\item \textup{(Exact $3\times$ endpoint box sharpening.)} For every $u \in [0, \Delta)$ and $1 \le p \le N-1$, $(v^{(u)}_p)^2 \le \frac{1}{4}$, whereas at the two overhanging endpoints $p \in \{0, N\}$,
+\begin{equation}\label{eq:endpoint-twelfth}
+|v^{(u)}_0| \le \frac{u}{2\Delta}, \quad |v^{(u)}_N| \le \frac{\Delta - u}{2\Delta} \quad\Longrightarrow\quad \frac{1}{\Delta}\int_0^\Delta (v^{(u)}_0)^2\,du \;\le\; \frac{1}{12}, \quad \frac{1}{\Delta}\int_0^\Delta (v^{(u)}_N)^2\,du \;\le\; \frac{1}{12}.
+\end{equation}
+\item \textup{(Exact zero-mean shift invariance and sawtooth first-moment variance.)} Writing $m(u) := \Delta \sum_{p=0}^{N} x_p v^{(u)}_p$, we have $\frac{1}{\Delta}\int_0^\Delta m(u)\,du = s$ and
+\begin{equation}\label{eq:sawtooth-twelfth}
+\frac{1}{\Delta}\int_0^\Delta m(u)^2\,du \;\le\; s^2 + \frac{\Delta^2}{12}.
+\end{equation}
+\item \textup{(Exact linear-fiber Lipschitz bound.)} Define the midpoint-replaced indicator vector $\bar{\1}_q := 1$ for $1 \le q \le N-1$, $\bar{\1}_q := \frac{1}{2}$ for $q \in \{0, N\}$, and $\bar{\1}_q := 0$ otherwise, and set $\ell_p := \frac{\Delta}{2}\sum_{k=1}^{N} \eta_k (\bar{\1}_{p-k} - \bar{\1}_{p+k})$. Then
+\begin{equation}\label{eq:lipschitz-twelfth}
+\left|\mathcal{L}_{\nu_o}(h) - \frac{1}{\Delta}\int_0^\Delta \ell^\top v^{(u)}\,du\right| \;\le\; \frac{\Delta}{12}\sum_{k=1}^{N} |\eta_k|.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} For fixed $u \in [0, \Delta)$, the intervals $I_p(u) := [x_p(u)-\frac{\Delta}{2}, x_p(u)+\frac{\Delta}{2}) = [-1-\Delta+u+p\Delta, -1+u+p\Delta)$ ($p = 0, \dots, N$) are pairwise disjoint and their union is $[-1-\Delta+u, 1+u) \supset [-1, 1]$. Since $\supp(h) \subset [-1, 1]$,
+\[
+\sum_{p=0}^{N} v^{(u)}_p = \frac{1}{\Delta}\sum_{p=0}^{N} \int_{I_p(u)} h(y)\,dy = \frac{1}{\Delta}\int_{-1}^{1} h(y)\,dy = 0.
+\]
+
+\emph{(ii)} For $1 \le p \le N-1$, $|\tilde{h}(x)| \le \frac{1}{\Delta}\int_{x-\Delta/2}^{x+\Delta/2} \frac{1}{2}\,dy = \frac{1}{2}$. For $p = 0$, $I_0(u) \cap [-1, 1] = [-1, -1+u)$ has length $u$, so $|v^{(u)}_0| \le \frac{1}{\Delta}\cdot u \cdot \frac{1}{2} = \frac{u}{2\Delta}$, whence $\frac{1}{\Delta}\int_0^\Delta (v^{(u)}_0)^2\,du \le \frac{1}{\Delta}\int_0^\Delta \frac{u^2}{4\Delta^2}\,du = \frac{1}{12}$. Symmetrically, $I_N(u) \cap [-1, 1] = [1-\Delta+u, 1]$ has length $\Delta - u$, yielding the same bound $\frac{1}{12}$.
+
+\emph{(iii)} Because $x_p(u) - x_p = u - \frac{\Delta}{2}$ is independent of $p$, equation~\eqref{eq:fiber-zero-mean} gives the exact shift invariance
+\[
+m(u) = \Delta\sum_{p=0}^{N} x_p v^{(u)}_p = \Delta\sum_{p=0}^{N} x_p(u) v^{(u)}_p = \sum_{p=0}^{N} x_p(u) \int_{I_p(u)} h(y)\,dy = \int_{-1}^{1} q_u(y)\,h(y)\,dy,
+\]
+where $q_u(y) := x_p(u)$ for $y \in I_p(u)$. Define the sawtooth residual $r_u(y) := q_u(y) - y \in [-\frac{\Delta}{2}, \frac{\Delta}{2}]$, so $m(u) = s + e(u)$ with $e(u) := \int_{-1}^{1} r_u(y) h(y)\,dy$. For every fixed $y \in [-1, 1]$, as $u$ runs uniformly over $[0, \Delta)$, $r_u(y)$ sweeps once uniformly across $[-\frac{\Delta}{2}, \frac{\Delta}{2}]$, so $\frac{1}{\Delta}\int_0^\Delta r_u(y)\,du = 0$ and $\frac{1}{\Delta}\int_0^\Delta r_u(y)^2\,du = \frac{1}{\Delta}\int_{-\Delta/2}^{\Delta/2} \xi^2\,d\xi = \frac{\Delta^2}{12}$. By Fubini's theorem, $\frac{1}{\Delta}\int_0^\Delta e(u)\,du = 0$, so $\frac{1}{\Delta}\int_0^\Delta m(u)^2\,du = s^2 + \frac{1}{\Delta}\int_0^\Delta e(u)^2\,du$. Applying Cauchy--Schwarz in $y$ and $|h(y)| \le \frac{1}{2}$ (so $\int_{-1}^{1} h(y)^2\,dy \le \frac{1}{2}$),
+\[
+\frac{1}{\Delta}\int_0^\Delta e(u)^2\,du \;\le\; \frac{1}{\Delta}\int_0^\Delta \left(\int_{-1}^{1} r_u(y)^2\,dy\right)\left(\int_{-1}^{1} h(y)^2\,dy\right)du \;\le\; \frac{1}{2}\int_{-1}^{1} \frac{\Delta^2}{12}\,dy \;=\; \frac{\Delta^2}{12}.
+\]
+
+\emph{(iv)} By~\eqref{eq:L-def},~\eqref{eq:nu-disc}, and~\eqref{eq:hat-fubini},
+\begin{align*}
+\mathcal{L}_{\nu_o}(h)
+&= \frac{1}{2}\sum_{k=1}^{N} \eta_k \int_{\R} \tilde{h}(x)\big(\widetilde{\1}(x - k\Delta) - \widetilde{\1}(x + k\Delta)\big)\,dx \\
+&= \frac{1}{\Delta}\int_0^\Delta \sum_{k=1}^{N} \frac{\Delta\eta_k}{2} \sum_{p=0}^{N} v^{(u)}_p\big(\widetilde{\1}(x_{p-k}(u)) - \widetilde{\1}(x_{p+k}(u))\big)\,du.
+\end{align*}
+Observe that $\widetilde{\1}(x_q(u)) = \bar{\1}_q$ identically for all $q \notin \{0, N\}$, whereas $\widetilde{\1}(x_0(u)) - \bar{\1}_0 = \frac{u}{\Delta} - \frac{1}{2}$ and $\widetilde{\1}(x_N(u)) - \bar{\1}_N = (1 - \frac{u}{\Delta}) - \frac{1}{2} = -(\frac{u}{\Delta} - \frac{1}{2})$. For each $1 \le k \le N$, the only indices $p \in \{0, \dots, N\}$ with $p-k \in \{0, N\}$ or $p+k \in \{0, N\}$ are $p = k$ (giving $p-k=0$) and $p = N-k$ (giving $p+k=N$), so the $k$-th error is
+\[
+E_k \;:=\; \frac{\eta_k}{2} \int_0^\Delta \left(\frac{u}{\Delta} - \frac{1}{2}\right)\big(v^{(u)}_k + v^{(u)}_{N-k}\big)\,du.
+\]
+Since $h \in [-\frac{1}{2}, \frac{1}{2}]$, $\tilde{h}(x) = \frac{1}{\Delta}\int_{x-\Delta/2}^{x+\Delta/2} h(y)\,dy$ is absolutely continuous with $|\tilde{h}'(x)| = \frac{1}{\Delta}|h(x+\frac{\Delta}{2}) - h(x-\frac{\Delta}{2})| \le \frac{1}{\Delta}$ a.e. Setting $\Psi(u) := -\frac{u(\Delta-u)}{2\Delta}$, we have $\Psi'(u) = \frac{u}{\Delta} - \frac{1}{2}$ and $\Psi(0) = \Psi(\Delta) = 0$. Integrating by parts on $g(u) := \tilde{h}(a+u)$ ($|g'(u)| \le 1/\Delta$ a.e.) gives
+\[
+\left|\int_0^\Delta \left(\frac{u}{\Delta} - \frac{1}{2}\right) g(u)\,du\right| = \left|\int_0^\Delta \Psi(u)\,g'(u)\,du\right| \le \frac{1}{\Delta}\int_0^\Delta \frac{u(\Delta-u)}{2\Delta}\,du = \frac{\Delta}{12}.
+\]
+Applying this to both $v^{(u)}_k$ and $v^{(u)}_{N-k}$ yields $|E_k| \le \frac{|\eta_k|}{2}(\frac{\Delta}{12} + \frac{\Delta}{12}) = \frac{\Delta}{12}|\eta_k|$; summing over $k = 1, \dots, N$ proves~\eqref{eq:lipschitz-twelfth}.
+\end{proof}
+
+\subsection{Reflection block-diagonalization and dual master theorem}
+
+By~\eqref{eq:Q-def} and~\eqref{eq:hat-fubini}, the quadratic term equals the exact fiber average
+\begin{equation}\label{eq:quad-fiber}
+\mathcal{Q}_{\nu_e}(h) \;=\; \frac{1}{\Delta}\int_0^\Delta (v^{(u)})^\top K\,v^{(u)}\,du, \qquad K_{p,q} \;:=\; \begin{cases} \Delta \nu_0 & (p = q), \\ \frac{\Delta}{2} \nu_{|p-q|} & (p \ne q), \end{cases}
+\end{equation}
+for $0 \le p, q \le N$. Since $K$ is symmetric Toeplitz (hence centrosymmetric: $K_{N-p, N-q} = K_{p, q}$), we choose symmetric box weights $w_p = w_{N-p} \ge 0$ ($0 \le p \le N$, stored as $w_0, \dots, w_{d_o}$). Decompose every fiber vector $v \in \R^{N+1}$ uniquely into its reflection-even and reflection-odd components $v = B_e v_e + B_o v_o$, where $v_e \in \R^{d_o+1}$, $v_o \in \R^{d_o}$, and the unprojected integer basis matrices $B_e \in \{0, 1\}^{(N+1)\times(d_o+1)}$ and $B_o \in \{-1, 0, 1\}^{(N+1)\times d_o}$ are given by
+\begin{equation}\label{eq:Be-Bo}
+(B_e v_e)_p := \begin{cases} v_{e,p} & (p \le d_o), \\ v_{e,N-p} & (p > d_o), \end{cases}
+\qquad
+(B_o v_o)_p := \begin{cases} v_{o,p} & (p < d_o), \\ 0 & (p = d_o), \\ -v_{o,N-p} & (p > d_o). \end{cases}
+\end{equation}
+Notice that $B_e, B_o$ contain \emph{only integers} $\{-1, 0, 1\}$ (zero irrational $\sqrt{2}$ normalizations!). Because $v_{e,j} = \frac{1}{2}(v_j + v_{N-j})$ and $v_{o,j} = \frac{1}{2}(v_j - v_{N-j})$ ($j < d_o$), we have the exact identity
+\[
+v_j^2 + v_{N-j}^2 \;=\; 2 v_{e,j}^2 + 2 v_{o,j}^2 \qquad (0 \le j < d_o),
+\]
+and the parity cross-term $(B_e v_e)^\top M (B_o v_o) = 0$ vanishes identically for every centrosymmetric matrix $M$ (formalized as \texttt{parity\_cross\_cancellation} and \texttt{box\_parity\_sum\_sq} in Lean~4). Define:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item Even block $S_e \in \R^{(d_o+1)\times(d_o+1)}$ (for any $\mu \ge 0$):
+\[
+S_e \;:=\; \diag(2w_0, \dots, 2w_{d_o-1}, w_{d_o}) + \mu\, \mathbf{e}_{\mathrm{sum}} \mathbf{e}_{\mathrm{sum}}^\top - B_e^\top K B_e, \quad \mathbf{e}_{\mathrm{sum}} := (2, \dots, 2, 1)^\top.
+\]
+\item Odd block $S_o \in \R^{d_o \times d_o}$ (for any $\kappa \ge 0$):
+\[
+S_o \;:=\; \diag(2w_0, \dots, 2w_{d_o-1}) + \kappa\,\mathbf{dx}_o \mathbf{dx}_o^\top - B_o^\top K B_o, \quad (\mathbf{dx}_o)_j := 2\Delta x_j = \frac{2(j - d_o)}{d_o^2}.
+\]
+\item Odd Schur block $S_s \in \R^{(d_o+1)\times(d_o+1)}$ (for $\gamma \ge 0$, $\alpha \in \R$, and $\ell_o := B_o^\top \ell$, i.e., $(\ell_o)_j = \ell_j - \ell_{N-j}$):
+\begin{equation}\label{eq:S-schur}
+S_s \;:=\; \begin{pmatrix} \gamma & \frac{1}{2}(\ell_o - \alpha\,\mathbf{dx}_o)^\top \\ \frac{1}{2}(\ell_o - \alpha\,\mathbf{dx}_o) & S_o \end{pmatrix}.
+\end{equation}
+\end{itemize}
+Observe that $\sum_{p=0}^{N} v_p = \mathbf{e}_{\mathrm{sum}}^\top v_e$, $\Delta \mathbf{x}^\top v = \mathbf{dx}_o^\top v_o$, and $\ell^\top v = \ell_o^\top v_o$ (since $\ell_{N-p} = -\ell_p$).
+
+\begin{theorem}[Zero-Discretization-Error Fiber-Slicing Box-Diagonal Duality]\label{thm:master-duality}
+Let $N = 2d_o$, $\Delta = 2/N$, and let $(\nu, \eta, w, \mu, \kappa, \gamma, \alpha)$ satisfy $\nu_k \ge 0$, $\sum_{k=0}^N \nu_k = 1$, $\eta_0 = 0$, $|\eta_k| \le \nu_k$, $w_j \ge 0$, $\mu \ge 0$, $\kappa \ge 0$, $\gamma \ge 0$. Set
+\[
+W_{\mathrm{box}}(w) \;:=\; \frac{1}{6}\,w_0 \;+\; \frac{1}{2}\sum_{j=1}^{d_o - 1} w_j \;+\; \frac{1}{4}\,w_{d_o}.
+\]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Symmetric / Regime~0 certificate, $\eta \equiv 0$, $\gamma = \alpha = 0$.)} If $S_e \succeq 0$ and $S_o \succeq 0$, then for every $f \in \mathcal{F}$ with $s = |s(f)|$,
+\begin{equation}\label{eq:regime0-bound}
+M(f) \;\ge\; \sum_{k=0}^{N} \nu_k \tilde{c}_k \;-\; W_{\mathrm{box}}(w) \;-\; \frac{\kappa\Delta^2}{12} \;-\; \kappa s^2.
+\end{equation}
+\item \textup{(Asymmetric Schur / Regime~1 certificate.)} If $S_e \succeq 0$ and $S_s \succeq 0$, then for every $f \in \mathcal{F}$ with $s = s(f) \ge 0$,
+\begin{equation}\label{eq:regime1-bound}
+M(f) \;\ge\; \left(\sum_{k=0}^{N} \nu_k \tilde{c}_k - W_{\mathrm{box}}(w) - \gamma - \frac{\kappa\Delta^2}{12} - \frac{\Delta}{12}\sum_{k=1}^{N} |\eta_k|\right) + \alpha s - \kappa s^2.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove (ii); part (i) is the special case $\eta \equiv 0$, $\gamma = \alpha = 0$ (where $S_s \succeq 0 \iff S_o \succeq 0$). Fix $f = \frac{1}{2} + h \in \mathcal{F}$ with $s = s(f) \ge 0$ and decompose each fiber vector $v^{(u)} = B_e v_e^{(u)} + B_o v_o^{(u)}$.
+
+Since $S_e \succeq 0$ and $\mathbf{e}_{\mathrm{sum}}^\top v_e^{(u)} = \sum_{p=0}^N v^{(u)}_p = 0$ by Lemma~\ref{lem:three-twelfths}(i),
+\begin{equation}\label{eq:proof-even}
+0 \;\le\; (v_e^{(u)})^\top S_e v_e^{(u)} \;=\; \sum_{j=0}^{d_o-1} 2 w_j (v_{e,j}^{(u)})^2 + w_{d_o}(v_{e,d_o}^{(u)})^2 - (B_e v_e^{(u)})^\top K (B_e v_e^{(u)}).
+\end{equation}
+Since $S_s \succeq 0$, evaluating the quadratic form on $(1, (v_o^{(u)})^\top)^\top \in \R^{d_o+1}$ gives
+\begin{equation}\label{eq:proof-odd}
+0 \;\le\; \gamma + (\ell_o - \alpha\,\mathbf{dx}_o)^\top v_o^{(u)} + \sum_{j=0}^{d_o-1} 2 w_j (v_{o,j}^{(u)})^2 + \kappa (\mathbf{dx}_o^\top v_o^{(u)})^2 - (B_o v_o^{(u)})^\top K (B_o v_o^{(u)}).
+\end{equation}
+Adding~\eqref{eq:proof-even} and~\eqref{eq:proof-odd}, applying parity decoupling
+\[
+(v^{(u)})^\top K v^{(u)} = (B_e v_e^{(u)})^\top K (B_e v_e^{(u)}) + (B_o v_o^{(u)})^\top K (B_o v_o^{(u)})
+\]
+and $2(v_{e,j}^{(u)})^2 + 2(v_{o,j}^{(u)})^2 = (v_j^{(u)})^2 + (v_{N-j}^{(u)})^2$, and using $\mathbf{dx}_o^\top v_o^{(u)} = m(u)$ and $\ell_o^\top v_o^{(u)} = \ell^\top v^{(u)}$, we obtain pointwise for every $u \in [0, \Delta)$:
+\begin{align*}
+\ell^\top v^{(u)} - (v^{(u)})^\top K v^{(u)}
+\;\ge\; &\alpha\, m(u) - \gamma - \kappa\, m(u)^2 - w_0\big((v_0^{(u)})^2 + (v_N^{(u)})^2\big) \\
+&- \sum_{j=1}^{d_o-1} w_j\big((v_j^{(u)})^2 + (v_{N-j}^{(u)})^2\big) - w_{d_o} (v_{d_o}^{(u)})^2.
+\end{align*}
+Average both sides over $u \in [0, \Delta)$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item By Lemma~\ref{lem:three-twelfths}(ii), the box cost average is bounded above by $w_0(\frac{1}{12} + \frac{1}{12}) + \sum_{j=1}^{d_o-1} w_j(\frac{1}{4} + \frac{1}{4}) + w_{d_o}\cdot\frac{1}{4} = W_{\mathrm{box}}(w)$.
+\item By Lemma~\ref{lem:three-twelfths}(iii), $\frac{1}{\Delta}\int_0^\Delta m(u)\,du = s$ and $\frac{1}{\Delta}\int_0^\Delta m(u)^2\,du \le s^2 + \frac{\Delta^2}{12}$.
+\item By~\eqref{eq:quad-fiber}, $\frac{1}{\Delta}\int_0^\Delta (v^{(u)})^\top K v^{(u)}\,du = \mathcal{Q}_{\nu_e}(h)$.
+\item By Lemma~\ref{lem:three-twelfths}(iv), $\mathcal{L}_{\nu_o}(h) \ge \frac{1}{\Delta}\int_0^\Delta \ell^\top v^{(u)}\,du - \frac{\Delta}{12}\sum_{k=1}^{N}|\eta_k|$.
+\end{itemize}
+Combining these four bounds with Lemma~\ref{lem:parity-decomp} and Lemma~\ref{lem:c-tilde} yields~\eqref{eq:regime1-bound}.
+\end{proof}
+
+\section{Regime 2: Elementary Pure-\texorpdfstring{$\Q$}{Q} Variance Bound and Continuum Synthesis}
+
+To cover the remaining large-asymmetry tail $s \in [\tfrac{11}{50}, \tfrac{1}{2}]$ without any floating-point constants, we include the self-contained 5-line proof of Moser's variance bound~\cite{Moser1959}.
+
+\begin{lemma}[Pure-$\Q$ Moser Variance Bound]\label{lem:moser}
+For every $f \in \mathcal{F}$ with $s = |s(f)| \in [0, \frac{1}{2}]$,
+\begin{equation}\label{eq:moser}
+M(f)^2 \;\ge\; \frac{1}{8 - 24 s^2}.
+\end{equation}
+In particular, for all $s \in [\tfrac{11}{50}, \tfrac{1}{2}]$, $M(f)^2 \ge \frac{625}{4274} > \left(\frac{3824}{10000}\right)^2 > \left(\frac{19029}{50000}\right)^2$.
+\end{lemma}
+
+\begin{proof}
+Set $g := 1 - f$ on $[-1, 1]$ (and $0$ outside $[-1, 1]$). Then $f$ and $g$ are probability densities on $[-1, 1]$ with means $\mu_X = s$ and $\mu_Y = -s$. Let $X \sim f$ and $Y \sim g$ be independent, and let $Z := Y - X$. Its density is precisely $p_Z(t) = \int_{\R} f(x)g(x+t)\,dx = O_f(t)$, so $\|p_Z\|_\infty = M(f) =: M > 0$. Let $\mu := \mathbb{E}[Z] = -2s$ and $L := \frac{1}{2M}$, and let $u_L(z) := M\,\1_{[\mu-L, \mu+L]}(z)$ be the uniform density of height $M$ centered at $\mu$. Because $\int (p_Z - u_L) = 0$, $p_Z \le u_L$ on $|z-\mu| \le L$, and $p_Z \ge u_L = 0$ on $|z-\mu| > L$,
+\begin{align*}
+\Var(Z) - \Var(u_L)
+&= \int_{|z-\mu|>L} \big((z-\mu)^2 - L^2\big)p_Z(z)\,dz \\
+&\quad + \int_{|z-\mu|\le L} \big(L^2 - (z-\mu)^2\big)\big(u_L(z) - p_Z(z)\big)\,dz \;\ge\; 0,
+\end{align*}
+whence $\Var(Z) \ge \Var(u_L) = \frac{L^2}{3} = \frac{1}{12 M^2}$. On the other hand, since $f + g = \1_{[-1,1]}$,
+\[
+\Var(Z) = \Var(X) + \Var(Y) = \int_{-1}^{1} x^2(f(x)+g(x))\,dx - (s^2 + (-s)^2) = \frac{2}{3} - 2s^2.
+\]
+Hence $\frac{1}{12 M^2} \le \frac{2}{3} - 2s^2$, giving $M^2 \ge \frac{1}{8 - 24s^2}$. At $s \ge \frac{11}{50}$, $8 - 24s^2 \le 8 - 24 \cdot \frac{121}{2500} = \frac{4274}{625}$, and exact integer cross-multiplication verifies $625 \cdot 50000^2 = 1562500000000 > 1547627542434 = 4274 \cdot 19029^2$ (and $625 \cdot 10000^2 > 4274 \cdot 3824^2$).
+\end{proof}
+
+\begin{lemma}[Strict Concavity Endpoint Reduction]\label{lem:concavity}
+For any $C_0, \alpha \in \R$, $\kappa \ge 0$, and $s_{\mathrm{lo}} \le s \le s_{\mathrm{hi}}$, the concave quadratic $q(s) := C_0 + \alpha s - \kappa s^2$ satisfies $q(s) \ge \min\{q(s_{\mathrm{lo}}), q(s_{\mathrm{hi}})\}$.
+\end{lemma}
+
+\begin{proof}
+For $s_{\mathrm{lo}} < s_{\mathrm{hi}}$, write $s = (1-\lambda)s_{\mathrm{lo}} + \lambda s_{\mathrm{hi}}$ with $\lambda = \frac{s - s_{\mathrm{lo}}}{s_{\mathrm{hi}} - s_{\mathrm{lo}}} \in [0, 1]$. Direct algebraic expansion gives $q(s) - (1-\lambda)q(s_{\mathrm{lo}}) - \lambda q(s_{\mathrm{hi}}) = \kappa \lambda (1-\lambda)(s_{\mathrm{hi}} - s_{\mathrm{lo}})^2 \ge 0$ (formalized over $\Z$ as \texttt{concave\_quadratic\_endpoint\_min} in Lean~4).
+\end{proof}
+
+\section{Dual-Barrier Newton Solver, Free-Boundary Structure, and Hierarchy Analysis}
+
+\subsection{Fast log-determinant dual-barrier Newton SDP solver}
+
+Generic interior-point conic solvers such as Clarabel~\cite{Goulart2024Clarabel} solve~\eqref{eq:cont-box-sdp} cleanly up to $N = 120$, but scale poorly for $N \ge 240$ when dense rank-$1$ terms ($\mu\,\mathbf{e}_{\mathrm{sum}}\mathbf{e}_{\mathrm{sum}}^\top$ and $\kappa\,\mathbf{dx}_o\mathbf{dx}_o^\top$) populate the Schur complement of the KKT system. Because the optimal dual kernels $\nu^*(t)$, $\eta^*(t)$, and $w^*(x)$ are smooth piecewise profiles supported on $[0, 1]$ and $[0.75, 1]$ respectively (Figure~\ref{fig:free-boundary}), we parameterize them in a low-dimensional nonnegative linear-spline basis ($B_\nu = 40, B_w = 28$ for Regime~0 at $N=640$; $B_\nu = 28, B_w = 18$ for Regime~1 at $N=240$), reducing the optimization to $p \approx 75$ scalar dual variables $\theta \in \R^p$ subject to two semidefinite constraints $S_e(\theta) \succ 0$ and $S_o(\theta) \succ 0$ (or $S_s(\theta) \succ 0$).
+
+Minimizing $-J(\theta) - \tau \big(\log\det S_e(\theta) + \log\det S_o(\theta)\big)$ along a shrinking barrier path $\tau \downarrow 10^{-11}$ via exact Newton steps requires only $p$ matrix-matrix products per iteration to assemble the exact $p \times p$ Hessian $H_{ab} = \tau\,\operatorname{tr}(S^{-1} A_a S^{-1} A_b)$. On OVH compute (Ryzen~7 5800X), this custom Newton solver runs $13\times$ faster than Clarabel and converges to strictly interior-feasible witnesses in $130.9\,\mathrm{s}$ at $N = 640$ ($\lambda_{\min}(S_e) = +3.21 \times 10^{-12}$, $\lambda_{\min}(S_o) = +2.82 \times 10^{-11}$) and in $19\,\mathrm{s}$ at $N = 240$ ($\lambda_{\min}(S_e) = +2.32 \times 10^{-11}$, $\lambda_{\min}(S_s) = +2.68 \times 10^{-10}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_free_boundary_and_kernels.pdf}
+\caption{(a) Optimal box-multiplier density $w^*(x)/\Delta$ from the $N=640$ Regime~0 witness, displaying a sharp free-boundary phase transition at $|x| = x_0 \approx 0.75$: $w^*(x) \approx 0$ throughout the unsaturated interior $[-0.75, 0.75]$ and rises monotonically on the saturated wings $|x| \in [0.75, 1]$. (b) Optimal even shift densities $\nu_e^*(t)/\Delta$ ($N=640$ and $N=240$, supported primarily on $t \in [0, 1]$) and the Regime~1 asymmetric odd tilt profile $\eta^*(t)/\Delta$ ($\|\eta^*\|_1 = 0.2812$).}
+\label{fig:free-boundary}
+\end{figure}
+
+\subsection{Empirical observations: continuous limit, free boundary, and BQP hierarchy}
+
+We emphasize that the following structural findings are \emph{numerical observations} from finite-grid SDP computations rather than formally proved theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Two-sided convergence to $0.38062914\dots$:} Solving the discrete Box-Diagonal SDP~\eqref{eq:cont-box-sdp} to $10^{-13}$ precision with Clarabel gives $0.3807003982$ ($N=40$), $0.3806482085$ ($N=80$), and $0.3806376158$ ($N=120$), fitting an $O(1/N^2)$ Richardson extrapolation limit of $0.38062914\dots$. Meanwhile, our exact zero-error fiber-slicing lower bounds at $s=0$ ascend monotonically from below as $0.3803063$ ($N=80$), $0.3804799$ ($N=160$), $0.3805510$ ($N=320$), and $0.3805892$ ($N=640$), matching an $O(1/N)$ overhang trend toward the same limit (Figure~\ref{fig:record-convergence}(b)).
+\item \emph{Heuristic free-boundary interpretation:} Figure~\ref{fig:free-boundary}(a) shows that the numerical optimal box multiplier $w^*(x)$ is negligible on $[-0.75, 0.75]$ and positive on the outer wings $|x| \in [0.75, 1]$. Heuristically, this mirrors numerical near-optimal constructions~\cite{Haugland2016,Georgiev2025AlphaEvolve}, which take interior values $0 < f(x) < 1$ on $|x| \lesssim 0.75$ and saturate at $\{0, 1\}$ on the outer wings; establishing a rigorous primal--dual complementary-slackness theorem for the continuum extremizer remains open.
+\item \emph{Boolean-Quadric triangle-cut probe:} Probing the rank-$3$ primal SDP matrix $X^*$ at $N = 40$ reveals maximum violations of $0.078$ on the Boolean-Quadric Polytope (BQP) triangle inequalities $h_i h_j + h_j h_k + h_i h_k \ge -\tfrac{1}{4}$ and $h_i h_j - h_j h_k - h_i h_k \ge -\tfrac{1}{4}$. However, iteratively adding the $125$ most violated triangle cuts moves the discrete $N = 40$ optimum by only $+1.1 \times 10^{-6}$ (from $0.3807015$ to $0.3807026$). This empirical saturation suggests that closing the remaining gap from $\approx 0.380629$ to $0.380856$ will likely require genuinely non-quadratic (degree-$\ge 4$ sum-of-squares or higher-order moment) dual relaxations.
+\end{enumerate}
+
+\section{Exact-\texorpdfstring{$\Q$}{Q} Certificate Verification and Standalone Lean~4 Formalization}
+
+\subsection{Exact integer Cholesky--Gershgorin certification}
+
+To eliminate floating-point arithmetic completely, we quantize all dual parameters onto the exact rational grid $Q^{-1}\Z$ with $Q = 10^{12}$, add a uniform diagonal safety shift $\delta = 5 \times 10^{-9}$ to $w_j$ and $\gamma$ (which increases $W_{\mathrm{box}}(w)$ by $(d_o - \frac{1}{12})\delta \approx 8.00 \times 10^{-7}$ at $N=640$ and $\approx 3.00 \times 10^{-7}$ at $N=240$, fully included in the post-quantization exact values of Table~\ref{tab:budget}), and scale every symmetric certificate matrix $S \in \{S_e, S_o, S_s\}$ by its exact common integer denominator $D_{\mathrm{mat}}$ so that $A := D_{\mathrm{mat}} S \in \Z^{d \times d}$ has \emph{exact integer entries}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item Even block $S_e$ ($d = d_o + 1$): $D_e = N Q = 2 d_o Q$ (entries exact integers since $\Delta = 1/d_o$).
+\item Odd block $S_o$ ($d = d_o$) and Schur block $S_s$ ($d = d_o + 1$): $D_o = 8 d_o^4 Q$ (clearing $\mathbf{dx}_o \mathbf{dx}_o^\top$ of denominator $d_o^4$ and $\frac{1}{2}\ell_o$ of denominator $8 d_o$).
+\end{itemize}
+Given a lower-triangular integer Cholesky factor $L \in \Z^{d \times d}$ scaled by $L_{\mathrm{scale}} = 10^{12}$ (computed numerically from $S + 2.5 \times 10^{-9} I$ and rounded to integers), we form the exact integer residual matrix
+\begin{equation}\label{eq:exact-residual}
+R \;:=\; L_{\mathrm{scale}}^2\, A \;-\; D_{\mathrm{mat}}\, L L^\top \;\in\; \Z^{d \times d},
+\end{equation}
+and verify strict diagonal dominance in exact arbitrary-precision integer arithmetic:
+\begin{equation}\label{eq:gershgorin}
+R_{ii} \;>\; \sum_{j \ne i} |R_{ij}| \qquad \forall i \in \{0, \dots, d-1\}.
+\end{equation}
+
+\begin{lemma}[Exact Cholesky--Gershgorin Positivity]\label{lem:chol-gersh}
+If $R \in \Z^{d \times d}$ is symmetric and satisfies~\eqref{eq:gershgorin}, then $R \succeq 0$, and hence $A = D_{\mathrm{mat}} S \succeq 0$ and $S \succeq 0$.
+\end{lemma}
+
+\begin{proof}
+For every $v \in \R^d$, since $2 R_{ij} v_i v_j \ge -|R_{ij}|(v_i^2 + v_j^2)$,
+\[
+2 v^\top R v \;=\; 2 \sum_{i=0}^{d-1}\left(R_{ii} - \sum_{j \ne i} |R_{ij}|\right) v_i^2 \;+\; \sum_{i=0}^{d-1}\sum_{j \ne i} \Big(|R_{ij}| v_i^2 + |R_{ij}| v_j^2 + 2 R_{ij} v_i v_j\Big) \;\ge\; 0.
+\]
+Hence $L_{\mathrm{scale}}^2\, v^\top A v = D_{\mathrm{mat}} \|L^\top v\|_2^2 + v^\top R v \ge 0$ (formalized for arbitrary dimension $d$ as \code{cholesky_plus_gershgorin_psd} in Lean~4).
+\end{proof}
+
+\subsection{Complete three-regime proof of Theorem~\ref{thm:main} and Theorem~\ref{thm:structural}}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_three_regime_vcusp.pdf}
+\caption{(a) Complete three-regime exact-$\Q$ lower-bound envelope over $s(f) \in [0, 0.30]$, showing Regime~0 ($N=640$), Regime~1 ($N=240$, peaking near $0.38854$ at $s \approx 0.112$), and Regime~2 (Moser's variance bound). (b) Near-symmetric zoom illustrating the clean handoff at $s_0 = 1/300$ ($0.3805818 \to 0.3806040$), the $2\times$-steeper V-cusp slope ($\alpha = 0.1505$ vs.\ pure-Fourier $\approx 0.075$), and the independent extremizer trap $|s(f^*)| < 0.0052$ against the standing upper bound $0.380856$.}
+\label{fig:three-regime}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact-$\Q$ verified parameters, Gershgorin margins, and certified lower bounds across $[0, \tfrac{1}{2}] = [0, \tfrac{1}{300}] \cup [\tfrac{1}{300}, \tfrac{11}{50}] \cup [\tfrac{11}{50}, \tfrac{1}{2}]$, produced verbatim by \code{verify_zero_float.py}.}
+\label{tab:certificates}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Regime & Interval / Params & Matrix Blocks & Min Margin & Endpoint Bounds & Excess over $0.38058$ \\
+\midrule
+Regime~0 & $[0, \frac{1}{300}]$ & $S_e$ ($321{\times}321$) & $+1.57{\times}10^{-9}$ & $s=0:\; 0.3805892155$ & $+9.22{\times}10^{-6}$ \\
+($N=640$) & $\mu=10$, $\kappa=0.671859$ & $S_o$ ($320{\times}320$) & $+5.00{\times}10^{-9}$ & $s=\frac{1}{300}:\; 0.3805817504$ & $+1.75{\times}10^{-6}$ \\
+\midrule
+Regime~1 & $[\frac{1}{300}, \frac{11}{50}]$ & $S_e$ ($121{\times}121$) & $+2.22{\times}10^{-9}$ & $s=\frac{1}{300}:\; 0.3806039815$ & $+2.40{\times}10^{-5}$ \\
+($N=240$) & $\alpha=0.150476$, $\kappa=0.671626$ & $S_s$ ($121{\times}121$) & $+2.50{\times}10^{-9}$ & $s=\frac{11}{50}:\; 0.3807078625$ & $+1.28{\times}10^{-4}$ \\
+ & $\|\eta\|_1=0.281202$, $\mathrm{pen}_{\mathrm{lin}}=1.95{\times}10^{-4}$ & & & $s=\frac{13}{2500},\frac{43}{200}:\; >0.38087$ & ($>0.38086$ trap) \\
+\midrule
+Regime~2 & $[\frac{11}{50}, \frac{1}{2}]$ & Closed-form & Exact $\Q$ & $M^2 \ge \frac{625}{4274}$ & $M > 0.3824$ \\
+(Moser) & $M^2 \ge (8 - 24s^2)^{-1}$ & Lemma~\ref{lem:moser} & cross-mult. & $s=\frac{11}{50}:\; 0.382404\dots$ & $+1.82{\times}10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Theorem~\ref{thm:structural}]
+By Lemma~\ref{lem:discrete-to-continuous}, it suffices to show $M(f) \ge 19029/50000$ for all $f \in \mathcal{F}$, and by reflection symmetry $x \mapsto -x$ we may assume $s := s(f) \in [0, \frac{1}{2}]$. Partition $[0, \frac{1}{2}] = [0, \frac{1}{300}] \cup [\frac{1}{300}, \frac{11}{50}] \cup [\frac{11}{50}, \frac{1}{2}]$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Regime~0 ($s \in [0, \frac{1}{300}]$).} The compressed certificate \code{cert_regime0_N640.json.gz} ($499\,\mathrm{KB}$, $N = 640$, $Q = L_{\mathrm{scale}} = 10^{12}$, $\mu = 10$) satisfies $\nu_k \ge 0$, $\sum \nu_k = 1$, $w_j \ge 0$, and $\kappa = 0.671859\dots \ge 0$ (post-quantization rational budget in Appendix~\ref{app:certs}). By exact integer evaluation of~\eqref{eq:exact-residual}--\eqref{eq:gershgorin}, both $S_e$ ($321 \times 321$) and $S_o$ ($320 \times 320$) are strictly diagonally dominant in residual $R$ (Table~\ref{tab:certificates}), hence positive semidefinite by Lemma~\ref{lem:chol-gersh}. By Theorem~\ref{thm:master-duality}(i), for every $s \in [0, \frac{1}{300}]$,
+\begin{align*}
+M(f) &\;\ge\; \frac{116917007003029901}{307200000000000000} - \kappa s^2 \\
+&\;\ge\; \frac{8768603529287178319}{23040000000000000000} \;=\; 0.3805817504\dots \;>\; \frac{19029}{50000}.
+\end{align*}
+Setting $s = 0$ directly establishes~\eqref{eq:sym-bound}.
+\item \textbf{Regime~1 ($s \in [\frac{1}{300}, \frac{11}{50}]$).} The compressed certificate \code{cert_regime1_N240.json.gz} ($79\,\mathrm{KB}$, $N = 240$, $Q = L_{\mathrm{scale}} = 10^{12}$, $\mu = 10$) satisfies $\nu_k \ge 0$, $\sum \nu_k = 1$, $\eta_0 = 0$, $|\eta_k| \le \nu_k$, $w_j \ge 0$, $\kappa > 0$, $\gamma \ge 0$, and $\alpha = 0.15047600\dots > \frac{3}{20}$. Both $S_e$ ($121 \times 121$) and $S_s$ ($121 \times 121$) pass exact integer Cholesky--Gershgorin verification (Table~\ref{tab:certificates}), so Theorem~\ref{thm:master-duality}(ii) yields the concave quadratic bound $M(f) \ge q_1(s) := C_0 + \alpha s - \kappa s^2$. By Lemma~\ref{lem:concavity}, its minimum on $[\frac{1}{300}, \frac{11}{50}]$ is attained at the endpoints: $q_1(\frac{1}{300}) = 0.3806039815\dots$ and $q_1(\frac{11}{50}) = 0.3807078625\dots$, both strictly above $19029/50000$.
+\item \textbf{Regime~2 ($s \in [\frac{11}{50}, \frac{1}{2}]$).} Lemma~\ref{lem:moser} gives $M(f)^2 \ge \frac{625}{4274} > \left(\frac{19029}{50000}\right)^2$, hence $M(f) > 0.3824 > \frac{19029}{50000}$.
+\item \textbf{Airtight extremizer trap (Theorem~\ref{thm:structural}(ii)).} Note that $q_1(\frac{11}{50}) = 0.3807079 < 0.38086$, so to prove $|s(f)| < \frac{13}{2500}$ whenever $M(f) \le 0.38086$ we switch from Regime~1 to Moser's bound slightly earlier, at $s_{\mathrm{trap,hi}} := \frac{43}{200} = 0.215$. On $[\frac{13}{2500}, \frac{43}{200}] \subset [\frac{1}{300}, \frac{11}{50}]$, exact rational evaluation gives $q_1(\frac{13}{2500}) = 0.3808741717\dots > 0.38086$ and $q_1(\frac{43}{200}) = 0.3814162698\dots > 0.38086$, so Lemma~\ref{lem:concavity} implies $M(f) > 0.38086$ throughout $[\frac{13}{2500}, \frac{43}{200}]$. On $[\frac{43}{200}, \frac{1}{2}]$, Lemma~\ref{lem:moser} gives $M(f)^2 \ge \big(8 - 24(\frac{43}{200})^2\big)^{-1} = \frac{5000}{34453} = 0.1451252\dots > 0.1450543396 = (\frac{38086}{100000})^2$, so $M(f) > 0.38095 > 0.38086$. Thus $M(f) \le 0.38086 \implies |s(f)| < \frac{13}{2500}$.
+\end{enumerate}
+Synthesizing all three intervals (formalized as \code{three_regime_synthesis} in Lean~4) completes the proof.
+\end{proof}
+
+\subsection{Independent verification and scope of Lean~4.36.0 formalization}
+
+All computational and algebraic components are audited by two independent artifacts archived in the sovereign AIRR deposit and companion repository:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+\item \textbf{AST-Audited Pure-Stdlib Zero-Float Python Verifier (\code{scripts/verify_zero_float.py}).} Using Python's \code{ast} module, Suite~\code{S1_AST_AUDIT} certifies that the verifier contains zero floating-point literals, zero \code{float()} calls, and zero imports of \code{numpy}, \code{scipy}, \code{math}, \code{cmath}, \code{mpmath}, \code{sympy}, or \code{decimal}. Suites~\code{S2}--\code{S5} verify both compressed certificates (including the $s_{\mathrm{trap,hi}} = 43/200$ check), Moser's inequality, and the exact $\frac{1}{12}$ structural identities in $\approx 5\,\mathrm{s}$ (5/5 suites pass; 4/4 \code{pytest} tests pass):
+\[
+\text{\footnotesize\texttt{MASTER\_SHA256 = ee5ba887a9b6394515398c70eafe945261269dbbea09226ccca7106312458035}}.
+\]
+\item \textbf{Standalone \code{Init}-Only Lean~4.36.0 Formalization (\code{lean/Erdos36BoxFiber.lean} and \code{AuditAxioms.lean}).} With zero Mathlib dependencies and compiled with \code{lean -DwarningAsError=true}~\cite{deMoura2021Lean4}, our Lean~4 library formalizes 36 finite-dimensional algebraic, PSD, and rational-comparison theorems:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item arbitrary-dimension PSD certificates (\code{cholesky_psd}, \code{gershgorin_diag_dom_psd}, \code{cholesky_plus_gershgorin_psd});
+\item parity and fiber-slicing algebra (\code{skew_quadratic_cancellation}, \code{parity_cross_cancellation}, \code{zero_mean_shift_invariance}, \code{box_parity_sum_sq}, \code{schur_linear_quadratic_bound});
+\item continuum interval synthesis and rational bounds (\code{concave_quadratic_endpoint_min}, \code{three_regime_synthesis}, \code{moser_beats_world_record}, \code{beats_arr_038052}, \code{shatters_pure_fourier_038054}, \code{fiber_constants_all_one_twelfth}).
+\end{itemize}
+Running \code{AuditAxioms.lean} confirms \textbf{zero \code{sorryAx}}, \textbf{zero \code{Classical.choice}}, and \textbf{zero compiler axioms} (\code{Lean.ofReduceBool} / \code{Lean.trustCompiler}): every audited theorem depends solely on \code{[]} or \code{[propext, Quot.sound]}. \emph{Scope:} Lean~4 formalizes the finite-dimensional matrix-positivity, parity, Schur, concavity, and rational-arithmetic reductions; the continuous measure-theoretic steps (Lemma~\ref{lem:discrete-to-continuous}, Fubini's theorem, fiber averaging, sawtooth Cauchy--Schwarz, and integration by parts in Lemma~\ref{lem:three-twelfths}) are established analytically in Sections~2--4, and the $321\times 321$, $320\times 320$, and $121\times 121$ integer certificate checks are executed by the pure-stdlib Python verifier.
+\end{enumerate}
+
+\section{Open Problems}
+
+Our results sharply delineate the remaining gap $0.38058 \le \CErdos \le 0.380856$ into two distinct layers:
+
+\begin{openproblem}[Closing the Fiber-Slicing Overhang $0.380589 \to 0.380629$]
+The $O(1/N)$ gap between our $N=640$ zero-error certificate ($0.380589$) and the continuous Box-Diagonal SDP limit ($0.38062914$) arises entirely from the two boundary cells of $\tilde{h} = h * b_\Delta$. Can a higher-order spline convolution (such as the cubic B-spline $\varphi_\Delta = b_\Delta^{*4}$ with exact boundary polynomial moments) or an analytic Sturm--Liouville barrier on the saturated wings $[x_0, 1]$ achieve $O(1/N^2)$ convergence and certify $\CErdos \ge 0.38062$ rigorously?
+\end{openproblem}
+
+\begin{openproblem}[Breaking the Continuous Box-SDP Ceiling $0.380629 \to 0.380856$]
+Since Box-Diagonal SDP saturates at $0.38062914$ and Boolean-Quadric triangle cuts add at most $\sim 10^{-6}$, what is the simplest non-quadratic (degree-$4$ sum-of-squares or ternary-correlation) dual certificate capable of breaking $0.38063$ and approaching the upper bound $0.380856$?
+\end{openproblem}
+
+\begin{openproblem}[Symmetry of Minimizers]
+Our Regime~1 certificate doubles the asymmetric V-cusp slope at $s = 0$ to $\alpha > 0.15$. Can a localized asymmetric box-fiber perturbation around $s = 0$ prove unconditionally that $\alpha > 0$ extends all the way down to $s_0 = 0$, establishing that every continuous minimizer $f^* \in \mathcal{F}$ satisfies $s(f^*) = 0$ (and ultimately $f^*(x) = f^*(-x)$ a.e.)?
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Post-Quantization Exact Rational Budgets and Artifact Manifest}\label{app:certs}
+
+Because the two exact integer Cholesky certificates (\code{cert_regime0_N640.json.gz}, $499\,\mathrm{KB}$, containing $321\times 321$ and $320\times 320$ lower-triangular 12-digit integer factors; \code{cert_regime1_N240.json.gz}, $79\,\mathrm{KB}$, containing $121\times 121$ even and Schur factors) cannot be printed verbatim in a short manuscript, Table~\ref{tab:budget} records every derived post-quantization scalar term in Theorem~\ref{thm:master-duality} (already incorporating the $+5\times 10^{-9}$ safety shift on $w_j$ and $\gamma$), and Table~\ref{tab:hashes} lists the exact SHA-256 digests of the archived verification artifacts bundled inside the sovereign AIRR deposit (\code{ARR-2026-SXM67GYF1KEQE4B4}) and companion MIT repository.
+
+\begin{table}[ht]
+\centering
+\caption{Post-quantization exact rational budget decomposition ($Q = L_{\mathrm{scale}} = 10^{12}$, $\mu = 10$, safety shift $\delta = 5\times 10^{-9}$ already included in $W_{\mathrm{box}}$ and $\gamma$).}
+\label{tab:budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Regime~0 ($N=640$, $s\in[0,\frac{1}{300}]$) & Regime~1 ($N=240$, $s\in[\frac{1}{300},\frac{11}{50}]$) \\
+\midrule
+Constant term $\sum_{k=0}^{N} \nu_k \tilde{c}_k$ & $0.3856534338$ & $0.3856257667$ \\
+Box multiplier cost $W_{\mathrm{box}}(w)$ & $0.0050636715$ & $0.0051437738$ \\
+Schur intercept $\gamma$ & $0$ & $0.0001729690$ \\
+Sawtooth penalty $\kappa\Delta^2/12$ & $0.0000005467$ & $0.0000038867$ \\
+Linear-fiber Lipschitz penalty $\frac{\Delta}{12}\|\eta\|_1$ & $0$ & $0.0001952798$ \\
+\midrule
+Base intercept $C_0$ & $0.3805892155$ & $0.3801098573$ \\
+Linear V-cusp slope $\alpha$ & $0$ & $0.15047600$ \\
+Quadratic curvature $\kappa$ & $0.671859$ & $0.67162636$ \\
+\midrule
+Lower bound at $s_{\mathrm{lo}}$ & $0.3805892155$ ($s=0$) & $0.3806039815$ ($s=\frac{1}{300}$) \\
+Lower bound at $s_{\mathrm{hi}}$ & $0.3805817504$ ($s=\frac{1}{300}$) & $0.3807078625$ ($s=\frac{11}{50}$) \\
+Trap check at $s = \frac{13}{2500}, \frac{43}{200}$ & --- & $0.3808741717,\; 0.3814162698$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Cryptographic SHA-256 digests of the archived exact-$\Q$ certificates, verifier, and Lean~4.36.0 formalization.}
+\label{tab:hashes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Archived File & SHA-256 Digest \\
+\midrule
+\code{data/cert_regime0_N640.json.gz} & \code{5c5b3fdfdb68185cb943e1048d504113d4e4cab426958f315a1a88a58653c501} \\
+\code{data/cert_regime1_N240.json.gz} & \code{49b08cba419f512748a0015ac6a68a721d48adbe86ffca0ecd8eac1af48ef4dc} \\
+\code{scripts/verify_zero_float.py} & \code{03c067f12f5cb12f5fedd5569e2c51194648194cc157bc83c33609f267e05e94} \\
+\code{lean/Erdos36BoxFiber.lean} & \code{858a752f8b7841762ce983312d5bd76d061b63de2c14e1080c2614fb9388e6af} \\
+\code{MASTER_SHA256} (\code{verification_summary.json}) & \code{ee5ba887a9b6394515398c70eafe945261269dbbea09226ccca7106312458035} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}

@@ -1,0 +1,18 @@
+import Erdos36BoxFiber
+
+#print axioms Erdos36BoxFiber.cholesky_psd
+#print axioms Erdos36BoxFiber.gershgorin_diag_dom_psd
+#print axioms Erdos36BoxFiber.cholesky_plus_gershgorin_psd
+#print axioms Erdos36BoxFiber.skew_quadratic_cancellation
+#print axioms Erdos36BoxFiber.parity_cross_cancellation
+#print axioms Erdos36BoxFiber.zero_mean_shift_invariance
+#print axioms Erdos36BoxFiber.box_parity_sum_sq
+#print axioms Erdos36BoxFiber.concave_quadratic_endpoint_min
+#print axioms Erdos36BoxFiber.schur_linear_quadratic_bound
+#print axioms Erdos36BoxFiber.moser_beats_world_record
+#print axioms Erdos36BoxFiber.beats_arr_038052
+#print axioms Erdos36BoxFiber.shatters_pure_fourier_038054
+#print axioms Erdos36BoxFiber.three_regime_synthesis
+#print axioms Erdos36BoxFiber.fiber_constants_all_one_twelfth
+#print axioms Erdos36BoxFiber.vcusp_slope_doubles_pure_fourier
+#print axioms Erdos36BoxFiber.box_sdp_continuous_limit_exceeds_0380629
